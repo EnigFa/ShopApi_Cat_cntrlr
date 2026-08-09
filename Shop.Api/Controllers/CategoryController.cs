@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Shop.Api.DTOs;
-using Shop.Api.Interfaces;
+using Shop.Application.DTOs;
+using Shop.Application.Interfaces;
 
 namespace Shop.Api.Controllers;
 
@@ -45,5 +45,35 @@ public class CategoryController(ICategoryService _categoryService) : ControllerB
         }
 
         return Ok(category);
+    }
+
+    [HttpPut("categories/{id}")]
+    public IActionResult UpdateCategory(
+        [FromRoute] int id,
+        [FromBody] CategoryUpdateDto categoryUpdateDto)
+    {
+        var category = _categoryService.UpdateCategory(
+            id,
+            categoryUpdateDto);
+
+        if (category == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(category);
+    }
+
+    [HttpDelete("categories/{id}")]
+    public IActionResult DeleteCategory([FromRoute] int id)
+    {
+        var isDeleted = _categoryService.DeleteCategory(id);
+
+        if (!isDeleted)
+        {
+            return NotFound();
+        }
+
+        return NoContent();
     }
 }

@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Shop.Api.Filters;
-using Shop.Api.Interfaces;
+using Shop.Application.Interfaces;
 using Shop.Domain.Models;
 
 namespace Shop.Api.Controllers;

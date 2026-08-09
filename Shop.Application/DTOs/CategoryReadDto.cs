@@ -1,4 +1,4 @@
-﻿namespace Shop.Api.DTOs;
+﻿namespace Shop.Application.DTOs;
 
 public class CategoryReadDto
 {

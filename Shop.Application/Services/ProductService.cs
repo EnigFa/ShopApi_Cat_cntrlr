@@ -1,11 +1,12 @@
-﻿using Shop.Api.Interfaces;
+﻿using Shop.Application.Interfaces;
 using Shop.Domain.Models;
 
-namespace Shop.Api.Services;
+namespace Shop.Application.Services;
 
 public class ProductService : IProductService
 {
     private List<Product> _products = new();
+
     public ProductService()
     {
         _products.Add(new Product()
@@ -13,6 +14,7 @@ public class ProductService : IProductService
             Name = "Milk",
             Price = 40.9m
         });
+
         _products.Add(new Product()
         {
             Name = "Bread",
@@ -27,7 +29,6 @@ public class ProductService : IProductService
 
     public List<Product> GetAllProducts()
     {
-       
         return _products;
     }
 }

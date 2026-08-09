@@ -1,8 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using Shop.Api.Interfaces;
 using Shop.Api.Middlewares;
-using Shop.Api.Services;
+using Shop.Application.Interfaces;
+using Shop.Application.Services;
 using Shop.Infrastructure.Data;
+using Shop.Infrastructure.Repositories;
 
 namespace Shop.Api;
 
@@ -33,6 +34,7 @@ public class Program
 
         builder.Services.AddScoped<IProductService, ProductService>();
         builder.Services.AddScoped<ICategoryService, CategoryService>();
+        builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 
         // Learn more about configuring OpenAPI at [https://aka.ms/aspnet/openapi](https://aka.ms/aspnet/openapi)
         //builder.Services.AddOpenApi();

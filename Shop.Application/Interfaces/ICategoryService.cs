@@ -1,6 +1,6 @@
-﻿using Shop.Api.DTOs;
+﻿using Shop.Application.DTOs;
 
-namespace Shop.Api.Interfaces;
+namespace Shop.Application.Interfaces;
 
 public interface ICategoryService
 {
@@ -9,4 +9,8 @@ public interface ICategoryService
     List<CategoryReadDto> GetAllCategories();
 
     CategoryReadDto? GetCategoryById(int id);
+
+    CategoryReadDto? UpdateCategory(int id, CategoryUpdateDto categoryUpdateDto);
+
+    bool DeleteCategory(int id);
 }

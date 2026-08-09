@@ -1,9 +1,10 @@
 ﻿using Shop.Domain.Models;
 
-namespace Shop.Api.Interfaces;
+namespace Shop.Application.Interfaces;
 
 public interface IProductService
 {
     List<Product> GetAllProducts();
+
     void AddProduct(Product product);
 }

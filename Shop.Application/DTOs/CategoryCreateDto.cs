@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Shop.Api.DTOs;
+namespace Shop.Application.DTOs;
 
 public class CategoryCreateDto
 {
