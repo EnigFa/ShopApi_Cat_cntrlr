@@ -36,6 +36,17 @@ public class Program
         builder.Services.AddScoped<ICategoryService, CategoryService>();
         builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 
+        builder.Services.AddCors(options =>
+        {
+            options.AddPolicy("AllowReact", policy =>
+            {
+                policy
+                    .WithOrigins("http://localhost:5173")
+                    .AllowAnyHeader()
+                    .AllowAnyMethod();
+            });
+        });
+
         // Learn more about configuring OpenAPI at [https://aka.ms/aspnet/openapi](https://aka.ms/aspnet/openapi)
         //builder.Services.AddOpenApi();
 
@@ -54,6 +65,7 @@ public class Program
 
         //app.UseAuthorization();
 
+        app.UseCors("AllowReact");
         app.UseMiddleware<RequestTimerMiddleware>();
         app.UseStaticFiles();
         app.MapControllers();
