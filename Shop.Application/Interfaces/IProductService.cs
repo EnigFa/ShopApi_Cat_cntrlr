@@ -1,10 +1,12 @@
-﻿using Shop.Domain.Models;
+﻿using Shop.Application.DTOs;
 
 namespace Shop.Application.Interfaces;
 
 public interface IProductService
 {
-    List<Product> GetAllProducts();
+    ProductReadDto AddProduct(ProductCreateDto productCreateDto);
 
-    void AddProduct(Product product);
+    List<ProductReadDto> GetAllProducts();
+
+    ProductReadDto? GetProductById(int id);
 }

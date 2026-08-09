@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Shop.Api.Filters;
+using Shop.Application.DTOs;
 using Shop.Application.Interfaces;
-using Shop.Domain.Models;
 
 namespace Shop.Api.Controllers;
 //URL - Uniform Resource Locator - текстовий рядок, який вказує
@@ -20,27 +20,46 @@ public class ProductController(IProductService _productService) : ControllerBase
 
     //EndPoint
     [HttpGet]
-  
-    public List<Product> GetProducts()
+    public IActionResult GetProducts()
     {
-        return _productService.GetAllProducts();
+        var products = _productService.GetAllProducts();
+
+        return Ok(products);
     }
 
     [HttpGet("{id}")]
     public IActionResult GetProductById([FromRoute] int id)
     {
-        var product = new Product()
+        var product = _productService.GetProductById(id);
+
+        if (product == null)
         {
-            Name = $"Test Product {id}",
-            Price = 100
-        };
+            return NotFound();
+        }
+
         return Ok(product);
     }
 
     [HttpPost]
-    public IActionResult AddNewProduct([FromBody] Product product)
+    [Consumes("multipart/form-data")]
+    public IActionResult AddNewProduct(
+        [FromForm] ProductCreateDto productCreateDto)
     {
-        _productService.AddProduct(product);
-        return Created();
+        try
+        {
+            var product = _productService.AddProduct(productCreateDto);
+
+            return CreatedAtAction(
+                nameof(GetProductById),
+                new { id = product.Id },
+                product);
+        }
+        catch (ArgumentException exception)
+        {
+            return BadRequest(new
+            {
+                message = exception.Message
+            });
+        }
     }
 }
