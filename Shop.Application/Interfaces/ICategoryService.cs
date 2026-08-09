@@ -10,7 +10,15 @@ public interface ICategoryService
 
     CategoryReadDto? GetCategoryById(int id);
 
-    CategoryReadDto? UpdateCategory(int id, CategoryUpdateDto categoryUpdateDto);
+    CategoryReadDto? UpdateCategory(
+        int id,
+        CategoryUpdateDto categoryUpdateDto);
 
     bool DeleteCategory(int id);
+
+    List<CategoryReadDto>? GetParentCategories(int id);
+
+    List<CategoryReadDto>? GetChildCategories(int id);
+
+    List<CategoryReadDto> GetCategoryTree();
 }

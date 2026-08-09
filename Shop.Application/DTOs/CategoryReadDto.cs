@@ -13,4 +13,7 @@ public class CategoryReadDto
     public bool IsActive { get; set; }
 
     public int? ParentId { get; set; }
+
+    public List<CategoryReadDto> SubCategories { get; set; }
+        = new List<CategoryReadDto>();
 }

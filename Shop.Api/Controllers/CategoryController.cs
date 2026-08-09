@@ -47,6 +47,40 @@ public class CategoryController(ICategoryService _categoryService) : ControllerB
         return Ok(category);
     }
 
+    [HttpGet("categories/{id}/parents")]
+    public IActionResult GetParentCategories([FromRoute] int id)
+    {
+        var categories = _categoryService.GetParentCategories(id);
+
+        if (categories == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(categories);
+    }
+
+    [HttpGet("categories/{id}/children")]
+    public IActionResult GetChildCategories([FromRoute] int id)
+    {
+        var categories = _categoryService.GetChildCategories(id);
+
+        if (categories == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(categories);
+    }
+
+    [HttpGet("categories/tree")]
+    public IActionResult GetCategoryTree()
+    {
+        var categories = _categoryService.GetCategoryTree();
+
+        return Ok(categories);
+    }
+
     [HttpPut("categories/{id}")]
     public IActionResult UpdateCategory(
         [FromRoute] int id,
