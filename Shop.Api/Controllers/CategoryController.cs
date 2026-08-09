@@ -1,0 +1,49 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Shop.Api.DTOs;
+using Shop.Api.Interfaces;
+
+namespace Shop.Api.Controllers;
+
+[ApiController]
+[Route("api/v1")]
+public class CategoryController(ICategoryService _categoryService) : ControllerBase
+{
+    [HttpGet]
+    [Route("test")]
+    public IActionResult Test()
+    {
+        return Ok($"Method Test"); //200 status
+    }
+
+    [HttpPost("categories")]
+    public IActionResult AddCategory([FromBody] CategoryCreateDto categoryCreateDto)
+    {
+        var category = _categoryService.AddCategory(categoryCreateDto);
+
+        return CreatedAtAction(
+            nameof(GetCategoryById),
+            new { id = category.Id },
+            category);
+    }
+
+    [HttpGet("categories")]
+    public IActionResult GetCategories()
+    {
+        var categories = _categoryService.GetAllCategories();
+
+        return Ok(categories);
+    }
+
+    [HttpGet("categories/{id}")]
+    public IActionResult GetCategoryById([FromRoute] int id)
+    {
+        var category = _categoryService.GetCategoryById(id);
+
+        if (category == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(category);
+    }
+}
